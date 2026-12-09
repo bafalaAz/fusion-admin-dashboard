@@ -132,6 +132,7 @@ jobs:
           - **iPhone / iPad (iOS)**: Open the live URL in Safari → Share → Add to Home Screen (or build via Capacitor + Xcode)
           EOF
           gh release create "$TAG" release-assets/* \
+            --repo "$GITHUB_REPOSITORY" \
             --title "Fusion CRM $TAG" \
             --notes-file release-notes.md \
-            || gh release upload "$TAG" release-assets/* --clobber
+            || gh release upload "$TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
