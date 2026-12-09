@@ -1,0 +1,137 @@
+name: Deploy Public Webpage & Build Native Apps
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "fusion-pages-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  deploy-webpage:
+    name: Deploy Public Webpage & PWA (GitHub Pages)
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static site artifact
+        run: |
+          mkdir -p _site
+          cp -r index.html manifest.webmanifest sw.js styles src icons _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  build-desktop:
+    name: Build Desktop App (${{ matrix.label }})
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: macOS
+            os: macos-latest
+            cmd: npm run build:mac
+            artifact: fusion-macos-installer
+          - label: Windows
+            os: windows-latest
+            cmd: npm run build:win
+            artifact: fusion-windows-installer
+          - label: Linux
+            os: ubuntu-latest
+            cmd: npm run build:linux
+            artifact: fusion-linux-installer
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            dist-desktop/*.dmg
+            dist-desktop/*.exe
+            dist-desktop/*.AppImage
+            dist-desktop/*.deb
+
+  build-android:
+    name: Build Android APK (Capacitor)
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: npm run mobile:prepare
+      - run: npx cap add android
+      - run: npx cap sync android
+      - name: Build Debug APK for Review
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Rename APK clearly
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk fusion-crm-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fusion-android-apk
+          path: fusion-crm-android.apk
+
+  publish-release:
+    name: Publish GitHub Release with Installers
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-desktop, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: List built release assets
+        run: ls -lh release-assets
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          cat <<'EOF' > release-notes.md
+          Cross-platform release of **Fusion Sales CRM & Admin Dashboard**.
+
+          - **Live Public Webpage & Installable PWA (macOS / Windows / Linux / iPhone / Android)**: https://bafalaaz.github.io/fusion-admin-dashboard/
+          - **macOS**: Download the `.dmg` installer (Apple Silicon `arm64` or Intel `x64`)
+          - **Windows**: Download the `.exe` installer or portable build
+          - **Linux**: Download `.AppImage` or `.deb`
+          - **Android**: Download `fusion-crm-android.apk`
+          - **iPhone / iPad (iOS)**: Open the live URL in Safari → Share → Add to Home Screen (or build via Capacitor + Xcode)
+          EOF
+          gh release create "$TAG" release-assets/* \
+            --title "Fusion CRM $TAG" \
+            --notes-file release-notes.md \
+            || gh release upload "$TAG" release-assets/* --clobber

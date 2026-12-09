@@ -1,0 +1,487 @@
+/* ==========================================================================
+   Cross-Platform Native App Polish: iOS, Android, macOS, Windows & Linux
+   ========================================================================== */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+/* Standalone / Installed App Window Polish (macOS, Windows, Linux, iOS, Android) */
+@media (display-mode: standalone) {
+  .app {
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .shell {
+    min-height: calc(100vh - 24px);
+  }
+}
+
+/* Electron Desktop App Frameless Titlebar Drag Support */
+html.is-electron .topbar {
+  -webkit-app-region: drag;
+}
+html.is-electron .topbar button,
+html.is-electron .topbar a,
+html.is-electron .topbar input,
+html.is-electron .topbar .nav__rail {
+  -webkit-app-region: no-drag;
+}
+html.is-electron.is-macos .shell {
+  padding-top: 38px;
+}
+
+/* Install App Pill in Topbar (Desktop & Tablet) */
+.install-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: var(--accent-50);
+  color: var(--accent);
+  border: 1px solid var(--accent-200);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.28s var(--spring), background 0.22s var(--ease), color 0.22s var(--ease), box-shadow 0.26s var(--ease);
+}
+
+.install-pill:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+.install-pill:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Floating Native Bottom Tab Bar (Hidden on Desktop, Active on Phones <=760px)
+   ========================================================================== */
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .app {
+    padding: max(8px, env(safe-area-inset-top)) 8px calc(92px + env(safe-area-inset-bottom)) 8px;
+  }
+
+  .shell {
+    border-radius: 26px;
+    padding: 14px 14px 20px;
+    min-height: calc(100dvh - 104px);
+  }
+
+  /* Compact Native Mobile Header */
+  .topbar {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .nav {
+    display: none !important;
+  }
+
+  .brand {
+    height: 42px;
+    padding: 0 13px 0 9px;
+    gap: 7px;
+  }
+
+  .brand__mark {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand__name {
+    font-size: 16px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .install-pill {
+    display: none;
+  }
+
+  .search-trigger {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-trigger .kbd,
+  .search-trigger span {
+    display: none;
+  }
+
+  .icon-btn,
+  .account-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Mobile Hero & Metrics */
+  .hero {
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .hero > * {
+    min-width: 0;
+  }
+
+  .hero__input {
+    font-size: 20px;
+  }
+
+  .hero__search-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+  }
+
+  .stat {
+    min-width: 0;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 9px;
+    overflow: hidden;
+  }
+
+  .stat__label {
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stat__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .stat__value {
+    font-size: 18px;
+  }
+
+  /* Mobile Card Adjustments */
+  .card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .card__head {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .tools__top {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tools__val {
+    font-size: 26px;
+  }
+
+  .tools__gauge {
+    width: 132px;
+  }
+
+  .tools__bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .slack-pill {
+    flex: 1 1 100%;
+  }
+
+  /* Mobile 7-Day Schedule Compact Fit */
+  .sched-days {
+    grid-template-columns: 26px repeat(7, minmax(0, 1fr)) 26px;
+    gap: 2px;
+  }
+
+  .sched-day {
+    font-size: 10px;
+    height: 28px;
+    padding: 0 2px;
+  }
+
+  .sched-row {
+    grid-template-columns: 36px repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .sched-time {
+    font-size: 10px;
+  }
+
+  .sched-slot {
+    max-width: 32px;
+  }
+
+  /* Page Headers & Controls Stack Cleanly */
+  .phead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .phead__controls {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .phead__controls .input-pill {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  /* Mobile KPI Tiles 2-Up */
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .tile {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .tile__value {
+    font-size: 20px;
+  }
+
+  /* Native Swipeable Horizontal Kanban on Phones */
+  .board {
+    display: flex !important;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 8px;
+    margin-left: -4px;
+    margin-right: -4px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .board-col {
+    flex: 0 0 84vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+    min-height: 280px;
+  }
+
+  /* Chart split stacks cleanly on narrow phones */
+  .chart-split {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .chart-split .legend-list {
+    width: 100%;
+  }
+
+  /* Heatmap readable on mobile with smooth horizontal pan */
+  .heatmap-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .heatmap-grid {
+    min-width: 540px;
+  }
+
+  /* Mobile Bottom Sheet style for Modals & Drawers */
+  .veil {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal,
+  .palette {
+    width: 100%;
+    max-height: 88dvh;
+    border-radius: 26px 26px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .drawer {
+    width: 100%;
+  }
+
+  .popover {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto;
+  }
+
+  .toast-stack {
+    left: 12px;
+    right: 12px;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+
+  /* Floating Glass Bottom Tab Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 55;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    padding: 6px;
+    border-radius: 26px;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px -10px rgba(20, 19, 18, 0.28), 0 2px 8px rgba(20, 19, 18, 0.08);
+  }
+
+  .bnav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 52px;
+    border-radius: 20px;
+    color: var(--mute);
+    font-size: 10.5px;
+    font-weight: 500;
+    transition: background 0.24s var(--ease), color 0.22s var(--ease), transform 0.26s var(--spring);
+  }
+
+  .bnav-item:active {
+    transform: scale(0.92);
+  }
+
+  .bnav-item.is-active {
+    background: var(--dark);
+    color: var(--dark-ink);
+    font-weight: 600;
+  }
+}
+
+/* ==========================================================================
+   Mobile "More" Bottom Sheet & Install App Modal Cards
+   ========================================================================== */
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sheet-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 8px;
+  border-radius: 18px;
+  background: var(--sunk);
+  border: 1px solid var(--line-soft);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: transform 0.26s var(--spring), background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.sheet-tile:active {
+  transform: scale(0.94);
+}
+
+.sheet-tile.is-active {
+  background: var(--dark);
+  color: var(--dark-ink);
+  border-color: var(--dark);
+}
+
+.sheet-tile__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent-50);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.sheet-tile.is-active .sheet-tile__icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--dark-ink);
+}
+
+/* Install & Share Modal Platform Cards */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.platform-card {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.platform-card.is-current {
+  border-color: var(--accent);
+  background: var(--accent-50);
+}
+
+.platform-card__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.platform-card__desc {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .platform-grid {
+    grid-template-columns: 1fr;
+  }
+}

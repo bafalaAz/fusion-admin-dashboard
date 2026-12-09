@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "Fusion — Sales CRM & Admin Dashboard",
+  "short_name": "Fusion",
+  "description": "Interactive Sales CRM & Admin Dashboard with drag-and-drop pipeline, quotes, schedule, 19 hand-drawn SVG charts, and Ctrl+K command palette.",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#e5e7e9",
+  "theme_color": "#f1632d",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pipeline Board",
+      "short_name": "Pipeline",
+      "description": "Open the drag-and-drop deals pipeline",
+      "url": "./#/pipeline",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Manage Quotes",
+      "short_name": "Quotes",
+      "description": "Review and send client quotes",
+      "url": "./#/quotes",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Meeting Schedule",
+      "short_name": "Meetings",
+      "description": "View and book weekly meetings",
+      "url": "./#/meetings",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Reports & Analytics",
+      "short_name": "Reports",
+      "description": "Inspect revenue, funnel, and team analytics",
+      "url": "./#/reports",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

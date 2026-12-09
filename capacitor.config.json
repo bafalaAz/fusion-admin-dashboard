@@ -1,0 +1,17 @@
+{
+  "appId": "io.fusioncrm.dashboard",
+  "appName": "Fusion CRM",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#fcfcfd"
+  },
+  "android": {
+    "backgroundColor": "#fcfcfd",
+    "allowMixedContent": false
+  }
+}

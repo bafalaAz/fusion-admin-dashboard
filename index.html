@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-accent="orange" data-theme="light" data-density="cosy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fusion — Sales CRM &amp; Admin Dashboard</title>
+  <meta name="description" content="Interactive Sales CRM & Admin Dashboard with drag-and-drop pipeline, quotes, schedule, 19 hand-drawn SVG charts, and Ctrl+K palette. Works on Web, macOS, Windows, Linux, iOS, and Android." />
+
+  <!-- PWA & Native App Meta Tags (macOS, Windows, Linux, Android, iOS) -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#fcfcfd" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fusion" />
+  <meta name="application-name" content="Fusion" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fusion — Sales CRM & Admin Dashboard" />
+  <meta property="og:description" content="Interactive Sales CRM with drag-and-drop pipeline, quotes, schedule, 19 SVG charts, and Cmd+K palette for Web, Desktop & Mobile." />
+  <meta property="og:url" content="https://bafalaaz.github.io/fusion-admin-dashboard/" />
+  <meta property="og:image" content="https://bafalaaz.github.io/fusion-admin-dashboard/icons/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fusion — Sales CRM & Admin Dashboard" />
+  <meta name="twitter:description" content="Interactive Sales CRM for Web, macOS, Windows, Linux, iOS, and Android." />
+  <meta name="twitter:image" content="https://bafalaaz.github.io/fusion-admin-dashboard/icons/og-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/animations.css" />
+  <link rel="stylesheet" href="./styles/mobile.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="app__glow" aria-hidden="true"></div>
+    <div class="shell" id="app-shell">
+      <header class="topbar" id="topbar" role="banner"></header>
+      <main class="main" id="main-content" role="main" aria-live="polite"></main>
+    </div>
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Popovers, Modals, Slide-over Drawers, Command Palette, Mobile More Sheet, Toasts -->
+  <div id="popover-root"></div>
+  <div id="modal-root"></div>
+  <div id="drawer-root"></div>
+  <div id="sheet-root"></div>
+  <div id="palette-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
